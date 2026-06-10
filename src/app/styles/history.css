@@ -1,0 +1,237 @@
+.historyPrivacy {
+  max-width: 760px;
+}
+
+.historyFilters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+  overflow: visible;
+}
+
+.historyFilterPicker {
+  position: relative;
+  min-width: 0;
+  min-height: 58px;
+  z-index: 1;
+  padding: 0;
+}
+
+.historyFilterPicker.open {
+  z-index: 8;
+  border-color: rgba(17, 18, 21, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 30px 90px rgba(15, 16, 18, 0.14);
+  animation: dropdownControlPress 180ms ease both;
+}
+
+.historyFilterButton {
+  width: 100%;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: inherit;
+  color: var(--sl-text);
+  background: transparent;
+  text-align: left;
+}
+
+.historyFilterButton::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  opacity: 0.58;
+  transform: rotate(45deg) translateY(-2px);
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease;
+}
+
+.historyFilterPicker.open .historyFilterButton::after {
+  opacity: 1;
+  transform: rotate(225deg) translateY(-2px);
+}
+
+.historyFilterButton span {
+  color: var(--sl-faint);
+  font-size: var(--sl-type-caption);
+  font-weight: 800;
+}
+
+.historyFilterButton strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sl-text);
+  font-size: var(--sl-type-body);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.historyFilterMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: calc(var(--sl-radius-control) + 4px);
+  background:
+    linear-gradient(135deg, rgba(35, 36, 38, 0.9), rgba(12, 13, 14, 0.86)),
+    rgba(16, 17, 18, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 24px 70px rgba(15, 16, 18, 0.16);
+  transform-origin: top center;
+  backdrop-filter: blur(22px) saturate(138%);
+  -webkit-backdrop-filter: blur(22px) saturate(138%);
+  animation: dropdownSheetIn 260ms cubic-bezier(0.2, 0.78, 0.22, 1) both;
+}
+
+.historyFilterMenu button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--sl-radius-pill);
+  color: rgba(255, 255, 255, 0.84);
+  background: transparent;
+  font-weight: 800;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.historyFilterMenu button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.historyFilterMenu button.selected {
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+.historyFilterMenu button.selected::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.historyFilterMenu:has(button:hover) button:not(:hover):not(.selected) {
+  opacity: 0.38;
+  filter: blur(1px);
+}
+
+.historyFilterMenu button:hover,
+.historyFilterMenu button:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateX(2px);
+}
+
+.historyFilterMenu button.selected:hover,
+.historyFilterMenu button.selected:focus-visible {
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.historyFilterField {
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  color: var(--sl-text);
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-control);
+}
+
+.historyFilterField span {
+  flex: 0 0 auto;
+  color: var(--sl-faint);
+  font-size: var(--sl-type-caption);
+  font-weight: 700;
+}
+
+.historyFilterField select {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.historyList {
+  display: grid;
+  gap: 12px;
+}
+
+.historyItem {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.historyMeta,
+.historyInput {
+  color: var(--sl-muted);
+}
+
+.historyEmpty {
+  padding: 24px;
+  text-align: center;
+}
+
+@keyframes dropdownControlPress {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes dropdownSheetIn {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0 round calc(var(--sl-radius-control) + 4px));
+    filter: blur(8px);
+    transform: translateY(-10px) scaleY(0.86);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round calc(var(--sl-radius-control) + 4px));
+    filter: blur(0);
+    transform: translateY(0) scaleY(1);
+  }
+}

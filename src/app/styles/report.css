@@ -1,0 +1,823 @@
+.reportMain {
+  --report-paper: rgba(255, 255, 255, 0.9);
+  --report-band: rgba(255, 255, 255, 0.72);
+  --report-line: rgba(17, 24, 39, 0.1);
+  --report-ink-soft: rgba(17, 24, 39, 0.68);
+  --report-self: rgba(44, 152, 102, 0.13);
+  --report-self-line: rgba(44, 152, 102, 0.28);
+  --report-other: rgba(74, 124, 176, 0.13);
+  --report-other-line: rgba(74, 124, 176, 0.26);
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 22px;
+}
+
+.reportHeader {
+  display: grid;
+  gap: 8px;
+  padding-inline: 4px;
+}
+
+.reportHeader p:not(.eyebrow) {
+  max-width: 720px;
+  margin: 0;
+  color: var(--sl-muted);
+  font-weight: 650;
+}
+
+.findingDashboard,
+.conversationEvidence,
+.evidenceSupport,
+.fullReportSection,
+.reportChatSection,
+.reportFeedback {
+  scroll-margin-top: 116px;
+}
+
+.findingDashboard {
+  display: grid;
+  gap: 22px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--sl-radius-panel);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.78)),
+    var(--report-paper);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 22px 70px rgba(15, 23, 42, 0.09);
+  overflow: hidden;
+}
+
+.findingLead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding-left: 18px;
+  border-left: 4px solid rgba(17, 24, 39, 0.78);
+}
+
+.findingLead h3 {
+  max-width: 18em;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.findingLead p {
+  max-width: 62em;
+  margin: 0;
+  color: var(--sl-text);
+  font-weight: 650;
+}
+
+.riskBadge {
+  min-height: 124px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: var(--sl-radius-panel);
+}
+
+.riskBadge strong {
+  color: var(--sl-ink);
+  font-size: var(--sl-type-display);
+  line-height: 1;
+}
+
+.riskBadge.riskText strong {
+  font-size: var(--sl-type-body);
+  line-height: 1.2;
+}
+
+.reportReadingGuide {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  counter-reset: report-step;
+}
+
+.reportReadingGuide a {
+  position: relative;
+  min-height: 124px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--report-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.reportReadingGuide a:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(17, 24, 39, 0.42);
+  font-weight: 800;
+  z-index: 2;
+}
+
+.reportReadingGuide a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(17, 24, 39, 0.22);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.reportReadingGuide b {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--sl-ink);
+  background: rgba(17, 24, 39, 0.08);
+  font-size: var(--sl-type-caption);
+}
+
+.reportReadingGuide strong {
+  color: var(--sl-ink);
+  min-width: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.35;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.reportReadingGuide small {
+  color: var(--sl-muted);
+  font-weight: 650;
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.45;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.reportReadingGuide .missing {
+  opacity: 0.42;
+}
+
+.conversationEvidence {
+  display: grid;
+  gap: 22px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: var(--sl-radius-panel);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 249, 250, 0.74)),
+    var(--report-band);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 56px rgba(15, 23, 42, 0.08);
+}
+
+.conversationEvidenceHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: end;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--report-line);
+}
+
+.conversationEvidenceHeader h3 {
+  margin: 0;
+}
+
+.conversationEvidenceHeader p:not(.eyebrow) {
+  margin: 0;
+  color: var(--sl-text);
+  font-weight: 650;
+}
+
+.conversationProfileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.conversationProfileCard {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 20px;
+  border: 1px solid var(--report-line);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(247, 250, 249, 0.62)),
+    rgba(255, 255, 255, 0.68);
+  min-width: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.conversationProfileCard > span,
+.interactionLoop span,
+.conversationBubble span,
+.conversationReading span,
+.conversationReading small {
+  color: var(--sl-muted);
+  font-size: var(--sl-type-caption);
+  font-weight: 750;
+}
+
+.conversationProfileCard > span {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: var(--sl-radius-pill);
+  background: rgba(255, 255, 255, 0.62);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.conversationProfileCard h4 {
+  margin: 0;
+  color: var(--sl-ink);
+  font-size: var(--sl-type-body);
+  line-height: 1.35;
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.conversationProfileCard p {
+  margin: 0;
+  color: var(--sl-text);
+  font-weight: 620;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.profileTagList,
+.conversationLimits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profileTagList b,
+.conversationLimits span {
+  max-width: 100%;
+  border: 1px solid var(--report-line);
+  border-radius: var(--sl-radius-pill);
+  padding: 7px 10px;
+  color: var(--sl-muted);
+  background: rgba(255, 255, 255, 0.58);
+  font-size: var(--sl-type-caption);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.profileTagList b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.interactionLoop {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  border-left: 4px solid rgba(17, 24, 39, 0.78);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.interactionLoop strong {
+  color: var(--sl-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.conversationMessageList {
+  display: grid;
+  gap: 18px;
+}
+
+.conversationMessage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.conversationMessage.self,
+.conversationMessage.speaker_b {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.conversationMessage .conversationBubble,
+.conversationMessage .conversationReading {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.conversationMessage.self .conversationBubble,
+.conversationMessage.speaker_b .conversationBubble {
+  grid-column: 2;
+  background: var(--report-self);
+  border-color: var(--report-self-line);
+}
+
+.conversationMessage.self .conversationReading,
+.conversationMessage.speaker_b .conversationReading {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.conversationMessage.other .conversationBubble,
+.conversationMessage.speaker_a .conversationBubble {
+  background: var(--report-other);
+  border-color: var(--report-other-line);
+}
+
+.conversationMessage.system,
+.conversationMessage.unknown {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.conversationMessage.system .conversationBubble,
+.conversationMessage.system .conversationReading,
+.conversationMessage.unknown .conversationBubble,
+.conversationMessage.unknown .conversationReading {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.conversationBubble,
+.conversationReading {
+  display: grid;
+  gap: 8px;
+  padding: 15px 16px;
+  border: 1px solid var(--report-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.74);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.conversationBubble {
+  align-content: start;
+}
+
+.conversationReading {
+  align-content: start;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.conversationBubble p,
+.conversationReading p {
+  margin: 0;
+  color: var(--sl-text);
+  font-weight: 620;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.conversationReading strong {
+  color: var(--sl-ink);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.conversationReadingSignals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.conversationReadingSignals b {
+  max-width: 100%;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: var(--sl-radius-pill);
+  padding: 5px 8px;
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.64);
+  font-size: var(--sl-type-caption);
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.conversationLinkedSignals {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-left: 3px solid rgba(17, 24, 39, 0.18);
+  background: rgba(17, 24, 39, 0.04);
+}
+
+.conversationLinkedSignals span {
+  color: var(--sl-muted);
+  font-size: var(--sl-type-caption);
+  font-weight: 750;
+}
+
+.conversationLinkedSignals p {
+  font-size: var(--sl-type-caption);
+}
+
+.conversationReading small {
+  line-height: 1.45;
+}
+
+.conversationLimits {
+  margin: 0;
+  padding: 0;
+  color: var(--sl-muted);
+  font-weight: 650;
+}
+
+.evidenceSupport {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: var(--sl-radius-panel);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.76)),
+    var(--report-band);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 56px rgba(15, 23, 42, 0.08);
+}
+
+.evidenceSupportHeader {
+  display: grid;
+  gap: 8px;
+}
+
+.evidenceSupportHeader h3 {
+  margin: 0;
+}
+
+.evidenceSupportHeader p,
+.evidencePathGrid p,
+.supportFinding p,
+.supportQuoteList p,
+.supportQuoteList small {
+  margin: 0;
+}
+
+.evidencePathGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.evidencePathGrid > div,
+.supportFinding,
+.supportQuoteList > div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid var(--report-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.66);
+  min-width: 0;
+}
+
+.evidencePathGrid > div {
+  min-height: 112px;
+}
+
+.evidencePathGrid b,
+.supportFinding strong {
+  color: var(--sl-ink);
+  overflow-wrap: anywhere;
+}
+
+.supportFinding span,
+.supportQuoteList span,
+.supportQuoteList small {
+  color: var(--sl-muted);
+  font-size: var(--sl-type-caption);
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.supportFinding {
+  border-left: 4px solid rgba(17, 24, 39, 0.72);
+}
+
+.supportQuoteList {
+  display: grid;
+  gap: 12px;
+}
+
+.supportQuoteList p {
+  color: var(--sl-text);
+  font-weight: 650;
+  line-height: 1.65;
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.supportQuoteCard small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.fullReportSection {
+  display: grid;
+  gap: 14px;
+}
+
+.fullReportHeader {
+  width: min(880px, 100%);
+  max-width: 880px;
+  display: grid;
+  gap: 8px;
+  margin-inline: auto;
+  padding-inline: 4px;
+}
+
+.fullReportHeader h3 {
+  margin: 0;
+}
+
+.markdownReport {
+  width: min(880px, 100%);
+  max-width: 880px;
+  margin-inline: auto;
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--sl-radius-panel);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88)),
+    var(--report-paper);
+  line-height: 1.78;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 24px 80px rgba(15, 23, 42, 0.09);
+}
+
+.markdownReport h1,
+.markdownReport h2,
+.markdownReport h3 {
+  scroll-margin-top: 116px;
+  max-width: none;
+  margin-top: 28px;
+  margin-bottom: 14px;
+  color: var(--sl-ink);
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.markdownReport p,
+.markdownReport li,
+.markdownReport td,
+.markdownReport blockquote {
+  overflow-wrap: anywhere;
+}
+
+.markdownReport h1:first-child,
+.markdownReport h2:first-child,
+.markdownReport h3:first-child {
+  margin-top: 0;
+}
+
+.markdownReport p,
+.markdownReport li {
+  color: var(--sl-text);
+}
+
+.markdownReport blockquote {
+  margin: 18px 0;
+  border-left: 4px solid rgba(17, 24, 39, 0.72);
+  background: rgba(17, 24, 39, 0.04);
+  padding: 14px 16px;
+}
+
+.markdownReport table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+.markdownReport th,
+.markdownReport td {
+  border: 1px solid var(--report-line);
+  padding: 10px;
+  text-align: left;
+}
+
+.markdownReport code,
+pre {
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.05);
+}
+
+pre {
+  overflow: auto;
+  padding: 12px;
+}
+
+.materialCheck {
+  margin-bottom: 20px;
+  padding: 16px;
+  transform-origin: top center;
+}
+
+.materialCheck summary {
+  cursor: pointer;
+  color: var(--sl-ink);
+  font-weight: 700;
+}
+
+.materialCheck[open] {
+  animation: expandSurface 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.materialCheck[open] .materialCheckBody {
+  animation: revealContent 280ms ease both;
+}
+
+.chatPanel {
+  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.76)),
+    var(--report-band);
+}
+
+.chatPanel.expanded {
+  animation: expandSurface 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: top center;
+}
+
+.reportMain:has(.chatPanel.expanded) > :not(.reportChatSection),
+.markdownReport:has(.materialCheck[open]) > :not(.materialCheck) {
+  opacity: 0.46;
+  filter: blur(8px) saturate(0.72);
+  transition:
+    opacity 280ms ease,
+    filter 280ms ease;
+  pointer-events: none;
+}
+
+.chatDockHeader,
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--sl-ink);
+  font-weight: 700;
+}
+
+.suggestionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.suggestion {
+  min-height: 52px;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.45;
+}
+
+.chatMessages {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.chatMessage {
+  padding: 14px 16px;
+  border: 1px solid var(--report-line);
+  border-radius: var(--sl-radius-control);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.chatMessage.user {
+  justify-self: end;
+  max-width: 80%;
+}
+
+.chatMessage.assistant {
+  justify-self: start;
+  max-width: 88%;
+}
+
+.chatForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+}
+
+.chatForm textarea {
+  min-height: 92px;
+}
+
+.chatForm .primary {
+  min-width: 112px;
+  min-height: 92px;
+}
+
+@media (max-width: 980px) {
+  .reportMain {
+    gap: 18px;
+  }
+
+  .findingDashboard,
+  .conversationEvidence,
+  .evidenceSupport,
+  .markdownReport {
+    padding: 22px;
+  }
+
+  .findingLead,
+  .conversationEvidenceHeader,
+  .conversationProfileGrid,
+  .conversationMessage,
+  .conversationMessage.self,
+  .conversationMessage.speaker_b,
+  .evidencePathGrid,
+  .reportReadingGuide,
+  .chatForm,
+  .suggestionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .conversationMessage.self .conversationBubble,
+  .conversationMessage.speaker_b .conversationBubble,
+  .conversationMessage.self .conversationReading,
+  .conversationMessage.speaker_b .conversationReading,
+  .conversationMessage .conversationBubble,
+  .conversationMessage .conversationReading {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .reportReadingGuide a:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -18px;
+    transform: translateX(-50%);
+  }
+
+  .chatForm .primary {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .findingDashboard,
+  .conversationEvidence,
+  .evidenceSupport,
+  .markdownReport {
+    padding: 18px;
+  }
+
+  .reportReadingGuide a {
+    min-height: 112px;
+  }
+
+  .conversationMessage {
+    padding: 10px;
+  }
+
+  .chatMessage.user,
+  .chatMessage.assistant {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,494 @@
+.topbar,
+.topbar.collapsed,
+.videoShell .topbar,
+.videoShell .topbar.collapsed {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  min-height: 68px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--sl-ink);
+  background: transparent;
+  box-shadow: none;
+  transform: translateX(-50%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.brandBlock,
+.topbar.collapsed .brandBlock {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: auto;
+  min-width: 156px;
+  height: 64px;
+  flex: 0 0 auto;
+  padding: 0 18px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--sl-radius-pill);
+  color: var(--sl-ink);
+  background: rgba(238, 238, 238, 0.64);
+  box-shadow: 0 18px 70px rgba(15, 16, 18, 0.08);
+  text-align: left;
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.brandBlock:hover,
+.topbar.collapsed .brandBlock:hover {
+  background: rgba(229, 229, 229, 0.74);
+  transform: translateY(-1px);
+}
+
+.brandLogo {
+  display: block;
+  width: 36px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.brandWordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--sl-ink);
+  white-space: nowrap;
+}
+
+.brandWordmark strong {
+  color: var(--sl-ink);
+  font-size: var(--sl-type-display);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.brandWordmark small {
+  color: var(--sl-muted);
+  font-size: var(--sl-type-caption);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.topActions,
+.topbar.collapsed .topActions {
+  margin-left: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 64px;
+  max-width: min(980px, calc(100vw - 204px));
+  overflow: visible;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--sl-radius-pill);
+  background: rgba(238, 238, 238, 0.58);
+  box-shadow: 0 18px 70px rgba(15, 16, 18, 0.08);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.authNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topNavButton {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 104px;
+  height: 50px;
+  border: 0;
+  border-radius: var(--sl-radius-pill);
+  padding: 0 22px;
+  color: var(--sl-muted);
+  background: transparent;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topNavButton.prominent,
+.topNavButton:hover,
+.topNavButton:focus-visible {
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.topBackButton {
+  min-width: 92px;
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.adminButton {
+  min-width: 112px;
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.adminButton:hover,
+.adminButton:focus-visible {
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.accountMenuWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.userIdentity {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 50px;
+  padding: 0 14px 0 8px;
+  border: 0;
+  border-radius: var(--sl-radius-pill);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--sl-ink);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.userIdentity:hover,
+.userIdentity:focus-visible,
+.userIdentity[aria-expanded="true"] {
+  color: var(--sl-ink);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.userIdentity:hover {
+  transform: translateY(-1px);
+}
+
+.userAvatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-icon);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--sl-ink);
+  font-size: var(--sl-type-caption);
+  font-weight: 700;
+}
+
+.userEmail {
+  max-width: min(34vw, 260px);
+  overflow: hidden;
+  color: var(--sl-muted);
+  font-size: var(--sl-type-body);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.historyButton {
+  min-width: 132px;
+  padding: 0 18px;
+}
+
+.accountMenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 80;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 30px;
+  color: rgba(255, 255, 255, 0.92);
+  background:
+    linear-gradient(135deg, rgba(36, 37, 39, 0.88), rgba(18, 19, 21, 0.82)),
+    rgba(20, 21, 23, 0.84);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-origin: top right;
+  animation: accountMenuReveal 220ms cubic-bezier(0.2, 0.78, 0.22, 1);
+  backdrop-filter: blur(28px) saturate(125%);
+  -webkit-backdrop-filter: blur(28px) saturate(125%);
+}
+
+.accountMenuHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 8px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.accountMenuAvatar {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: var(--sl-radius-icon);
+  color: #111214;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: var(--sl-type-body);
+  font-weight: 800;
+}
+
+.accountMenuIdentity {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.accountMenuIdentity span {
+  color: rgba(255, 255, 255, 0.54);
+  font-size: var(--sl-type-caption);
+  font-weight: 700;
+}
+
+.accountMenuIdentity strong {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: var(--sl-type-body);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountInviteSection {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.accountProgressSection {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.accountProgressHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: var(--sl-type-caption);
+  font-weight: 800;
+}
+
+.accountProgressHeader strong {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--sl-type-caption);
+}
+
+.accountProgressList {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.accountProgressItem {
+  display: grid;
+  gap: 9px;
+}
+
+.accountProgressMeta {
+  display: grid;
+  gap: 4px;
+}
+
+.accountProgressMeta span {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--sl-type-caption);
+  font-weight: 800;
+}
+
+.accountProgressMeta small {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: var(--sl-type-caption);
+  font-weight: 650;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountProgressTrack {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: var(--sl-radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.accountProgressTrack span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 7px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f2f2f2, rgba(255, 255, 255, 0.58));
+  transition: width 260ms ease;
+}
+
+.accountProgressItem[data-status="failed"] .accountProgressTrack span {
+  background: rgba(255, 166, 166, 0.84);
+}
+
+.accountInviteHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: var(--sl-type-caption);
+  font-weight: 800;
+}
+
+.accountInviteHeader strong {
+  color: rgba(255, 255, 255, 0.64);
+  font-size: var(--sl-type-caption);
+}
+
+.accountInviteHint {
+  margin: 10px 0 2px;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: var(--sl-type-caption);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.accountInviteList {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.accountInviteCode {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--sl-radius-pill);
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.accountInviteCode:hover,
+.accountInviteCode:focus-visible {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.accountInviteCode:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.accountInviteCode span {
+  overflow: hidden;
+  font-size: var(--sl-type-caption);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountInviteCode small {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: var(--sl-type-caption);
+  font-weight: 800;
+}
+
+.accountMenuButton {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--sl-radius-pill);
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: var(--sl-type-body);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.accountMenuButton:hover,
+.accountMenuButton:focus-visible {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+@keyframes accountMenuReveal {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}

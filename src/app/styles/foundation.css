@@ -1,0 +1,75 @@
+:root {
+  --sl-bg: #f1f2f3;
+  --sl-bg-soft: #f7f7f5;
+  --sl-bg-paper: #ffffff;
+  --sl-ink: #1a1b1d;
+  --sl-text: #3d3a37;
+  --sl-muted: #746f69;
+  --sl-faint: #a8a29c;
+  --sl-border: rgba(26, 27, 29, 0.08);
+  --sl-border-strong: rgba(26, 27, 29, 0.14);
+  --sl-glass: rgba(255, 255, 255, 0.58);
+  --sl-glass-strong: rgba(255, 255, 255, 0.78);
+  --sl-glass-dark: rgba(31, 32, 33, 0.76);
+  --sl-glass-dark-soft: rgba(34, 35, 36, 0.62);
+  --sl-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(244, 245, 244, 0.42));
+  --sl-surface-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(248, 248, 246, 0.62));
+  --sl-surface-dark: linear-gradient(145deg, rgba(58, 59, 58, 0.86), rgba(22, 23, 24, 0.9));
+  --sl-focus: #0071e3;
+  --sl-danger: #c9362c;
+  --sl-danger-soft: rgba(201, 54, 44, 0.1);
+  --sl-success: #168a52;
+  --sl-warning: #9a6a16;
+  --sl-radius-icon: 999px;
+  --sl-radius-pill: 999px;
+  --sl-radius-control: 14px;
+  --sl-radius-panel: 20px;
+  --sl-radius-card: 12px;
+  --sl-blur: 24px;
+  --sl-shadow-soft: 0 24px 84px rgba(26, 27, 29, 0.09);
+  --sl-type-display: 32px;
+  --sl-type-body: 16px;
+  --sl-type-caption: 12px;
+  --sl-topbar-clearance: 124px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--sl-text);
+  background:
+    radial-gradient(
+      1200px 720px at 78% 8%,
+      rgba(173, 211, 245, 0.42),
+      transparent 70%
+    ),
+    radial-gradient(
+      980px 660px at 0% 38%,
+      rgba(219, 240, 226, 0.54),
+      transparent 72%
+    ),
+    radial-gradient(
+      900px 680px at 76% 86%,
+      rgba(246, 235, 214, 0.42),
+      transparent 74%
+    ),
+    var(--sl-bg);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: var(--sl-type-body);
+  letter-spacing: 0;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgba(31, 32, 33, 0.86);
+}

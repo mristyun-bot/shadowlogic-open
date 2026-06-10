@@ -1,0 +1,39 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run check:runtime && npm run build",
+  "functions": {
+    "src/app/api/analyze/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/analyze-audio/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/analyze-audio/jobs/[jobId]/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/analyze-relationship/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/analyze-relationship/jobs/[jobId]/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/jobs/pump/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/jobs/cleanup/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/report-chat/route.ts": {
+      "maxDuration": 120
+    },
+    "src/app/api/transcribe/route.ts": {
+      "maxDuration": 120
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/jobs/cleanup",
+      "schedule": "30 19 * * *"
+    }
+  ]
+}

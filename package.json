@@ -1,0 +1,42 @@
+{
+  "name": "shadowlogic-open",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "check:long-audio": "node scripts/check-long-audio-chunking.mjs",
+    "invite:create": "node scripts/create-invite-code.mjs",
+    "regression:long-audio:browser": "node scripts/run-browser-long-audio-regression.mjs",
+    "cost:summary": "node scripts/report-cost-summary.mjs",
+    "check:runtime": "node scripts/check-production-env.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@supabase/ssr": "^0.10.3",
+    "@supabase/supabase-js": "^2.106.0",
+    "next": "^15.5.15",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "sharp": "^0.34.5",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
+    "playwright": "^1.55.0",
+    "prisma": "^7.8.0",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "@hono/node-server": "1.19.13",
+    "postcss": "8.5.10"
+  }
+}

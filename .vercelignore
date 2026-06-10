@@ -1,0 +1,6 @@
+.codegraph/
+.next/
+node_modules/
+artifacts/
+supabase/.temp/
+test-fixtures/
