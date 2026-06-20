@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐线 · 个人画像与记忆系统 · 原型</title>
+<style>
+  :root{
+    --paper:#FBFAF8; --ink:#23211E; --sub:#6F6A63; --line:#E8E4DD;
+    --card:#FFFFFF; --accent:#4C5C8A; --accent-soft:#EEF1F7;
+    --warn:#B5783A; --warn-soft:#FBF1E6; --good:#3E7A5E;
+    --shadow:0 1px 3px rgba(35,33,30,.05),0 8px 24px rgba(35,33,30,.06);
+    --r:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  /* top nav */
+  header{position:sticky;top:0;z-index:30;background:rgba(251,250,248,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 24px}
+  .logo{font-weight:800;letter-spacing:2px;font-size:18px}
+  .logo b{color:var(--accent)}
+  .nav a{font-size:14px;color:var(--sub);text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+  .nav a.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  .nav .spacer{flex:1}
+  .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#4C5C8A,#7A89B5);color:#fff;display:grid;place-items:center;font-size:13px}
+  /* demo switcher */
+  .demobar{max-width:1080px;margin:18px auto 0;padding:0 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .demobar .tag{font-size:12px;color:var(--sub)}
+  .seg{display:inline-flex;background:#F1EEE9;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+  .seg button{border:none;background:transparent;font:inherit;font-size:13px;color:var(--sub);padding:6px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+  .seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  /* layout */
+  main{max-width:1080px;margin:0 auto;padding:26px 24px 80px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:26px;letter-spacing:.5px;margin-bottom:4px}
+  .lead{color:var(--sub);font-size:14px;max-width:560px;margin-bottom:22px}
+  .meta{color:var(--sub);font-size:12.5px}
+  .sec-title{font-size:13px;color:var(--sub);font-weight:600;letter-spacing:.5px;margin:26px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .root-card{padding:20px 22px;border-left:3px solid var(--accent)}
+  .root-card .q{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.5px;margin-bottom:6px}
+  .root-card .v{font-size:20px;font-weight:700}
+  .root-card .why{font-size:13px;color:var(--sub);margin-top:6px}
+  .list{display:flex;flex-direction:column}
+  .item{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+  .item:last-child{border-bottom:none}
+  .item:hover{background:#FCFBF9}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  .dot.warn{background:var(--warn)}
+  .item .t{flex:1;font-size:15px}
+  .item .go{color:var(--sub);font-size:13px}
+  .observe{margin-top:20px}
+  .observe summary{cursor:pointer;color:var(--sub);font-size:13px;list-style:none;padding:10px 0}
+  .observe summary::-webkit-details-marker{display:none}
+  .observe summary::before{content:"▸ ";color:var(--accent)}
+  .observe[open] summary::before{content:"▾ "}
+  .observe .obs-item{font-size:14px;color:var(--sub);padding:8px 20px}
+  .hint{font-size:12.5px;color:var(--sub);display:inline-flex;align-items:center;gap:5px;cursor:help}
+  /* injection banner */
+  .banner{display:flex;align-items:center;gap:12px;background:var(--accent-soft);border:1px solid #DCE2EE;color:#3A4666;border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:22px}
+  .banner .x{margin-left:auto;color:#8893B5;cursor:pointer;font-size:16px}
+  .banner a{color:var(--accent);font-weight:600;text-decoration:none}
+  .report-steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+  .chip{font-size:12px;color:var(--sub);background:#F2EFEA;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .para{color:#3a3733;font-size:14.5px;margin:10px 0;max-width:620px}
+  /* chat */
+  .chat{max-width:680px}
+  .bubble{padding:14px 16px;border-radius:14px;margin-bottom:14px;font-size:14.5px;max-width:88%}
+  .bubble.me{background:var(--accent);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  .bubble.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .cited{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
+  .vote{display:inline-flex;gap:6px}
+  .vote button{border:1px solid var(--line);background:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;transition:.15s}
+  .vote button:hover{border-color:var(--accent)}
+  .vote button.up.on{background:var(--good);border-color:var(--good);color:#fff}
+  .vote button.down.on{background:var(--warn);border-color:var(--warn);color:#fff}
+  .composer{display:flex;gap:10px;margin-top:8px}
+  .composer input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;background:#fff}
+  .composer button{border:none;background:var(--accent);color:#fff;border-radius:12px;padding:0 22px;font:inherit;font-weight:600;cursor:pointer}
+  /* flow timeline */
+  .flow .states{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;font-size:15px}
+  .flow .state{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;position:relative}
+  .flow .state.turn{border-color:var(--warn);background:var(--warn-soft)}
+  .flow .arrow{color:var(--sub)}
+  .flow .when{display:block;font-size:11px;color:var(--sub);margin-top:2px}
+  .flow .row{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .flow .row .k{color:var(--sub)}
+  .turnbox{background:var(--warn-soft);border:1px solid #EAD9C2;border-radius:12px;padding:14px 16px;font-size:14px;margin:16px 0}
+  .turnbox b{color:var(--warn)}
+  /* empty */
+  .empty{text-align:center;padding:70px 20px;color:var(--sub)}
+  .empty .ill{width:96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#EEF1F7,#F6EFE7);margin:0 auto 22px;display:grid;place-items:center;font-size:38px}
+  .empty h2{color:var(--ink);font-size:19px;margin-bottom:8px}
+  .btn{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:11px 24px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+  /* drawer */
+  .scrim{position:fixed;inset:0;background:rgba(35,33,30,.32);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--paper);box-shadow:-12px 0 40px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .25s ease;z-index:50;overflow-y:auto}
+  .drawer.on{transform:none}
+  .drawer .dh{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper)}
+  .drawer .dh .ttl{font-weight:700;font-size:16px;flex:1}
+  .drawer .dh .x{cursor:pointer;color:var(--sub);font-size:20px;background:none;border:none}
+  .drawer .db{padding:20px}
+  .dlabel{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.5px;margin:18px 0 6px}
+  .dlabel:first-child{margin-top:0}
+  .dval{font-size:15px}
+  .src li,.hist li{font-size:14px;color:#403d39;margin:4px 0;list-style:none;padding-left:16px;position:relative}
+  .src li::before,.hist li::before{content:"·";position:absolute;left:4px;color:var(--accent)}
+  .warnbox{background:var(--warn-soft);border:1px solid #EAD9C2;border-radius:10px;padding:12px 14px;font-size:13px;color:#7a5326;margin:18px 0}
+  .actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .actions button{flex:1;min-width:120px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;font:inherit;font-size:13.5px;cursor:pointer;transition:.15s}
+  .actions button:hover{border-color:var(--accent)}
+  .actions .danger:hover{border-color:var(--warn);color:var(--warn)}
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+  footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;color:#A39C92;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">隐<b>线</b></div>
+    <a>看见自己</a><a>看清关系</a><a>历史报告</a><a class="on">我的画像</a>
+    <span class="spacer"></span>
+    <div class="avatar">Y</div>
+  </div>
+</header>
+
+<div class="demobar">
+  <span class="tag">原型演示 · 切换界面</span>
+  <div class="seg" id="seg">
+    <button data-s="profile" class="on">我的画像</button>
+    <button data-s="report">报告页·注入</button>
+    <button data-s="chat">报告追问</button>
+    <button data-s="flow">关系/情绪流动</button>
+    <button data-s="empty">空状态</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- A 我的画像 -->
+  <section class="screen on" id="profile">
+    <h1>我的画像</h1>
+    <p class="lead">这是隐线目前对你的理解。它会随你的报告持续校准，你随时可以修改或删除任何一条。</p>
+    <div class="meta" style="margin:-12px 0 18px"><span class="hint">基于你的 7 份报告 ⓘ</span></div>
+
+    <div class="sec-title">你内心真正想要的</div>
+    <div class="card root-card">
+      <div class="q">核心需求</div>
+      <div class="v">“被认可、被看见”</div>
+      <div class="why">这是反复出现在你多份报告里的底层需求。</div>
+    </div>
+
+    <div class="sec-title">你常用的方式（怎么赢）</div>
+    <div class="card list">
+      <div class="item" onclick="openItem('win1')"><span class="dot"></span><span class="t">用主动放权换取对方的信任与让步</span><span class="go">详情 ›</span></div>
+      <div class="item" onclick="openItem('win2')"><span class="dot"></span><span class="t">先示弱，再提出自己真正的诉求</span><span class="go">详情 ›</span></div>
+    </div>
+
+    <div class="sec-title">你容易吃亏的地方</div>
+    <div class="card list">
+      <div class="item" onclick="openItem('loss1')"><span class="dot warn"></span><span class="t">一被否定就不说话，事后才后悔</span><span class="go">详情 ›</span></div>
+    </div>
+
+    <div class="sec-title">你给自己的说法（留意）</div>
+    <div class="card list">
+      <div class="item" onclick="openItem('ratio1')"><span class="dot warn"></span><span class="t">把退让重新讲成“我比较成熟”</span><span class="go">详情 ›</span></div>
+    </div>
+
+    <details class="observe">
+      <summary>观察中（还需更多报告确认，暂不影响新报告）</summary>
+      <div class="obs-item">· 在亲密关系里倾向回避冲突（出现 1 次，待印证）</div>
+      <div class="obs-item">· 习惯用忙碌来回避情绪话题（出现 1 次，待印证）</div>
+    </details>
+  </section>
+
+  <!-- C 报告页注入 -->
+  <section class="screen" id="report">
+    <div class="banner">✦ 本次分析结合了隐线对你的了解。<a href="#" onclick="go('profile');return false">看看它记得什么 ›</a><span class="x" onclick="this.parentElement.style.display='none'">✕</span></div>
+    <h1 style="font-size:22px">报告 · 6/20 自我复盘</h1>
+    <div class="report-steps">
+      <span class="chip">① 结果</span><span class="chip">② 你的原话复述</span><span class="chip">③ 逐句标注</span><span class="chip">④ 证据</span><span class="chip">⑤ 深度报告</span>
+    </div>
+    <p class="para">你这次在描述被同事当众反驳后的反应时，再次出现了沉默和事后懊恼。结合你以往“被否定就不说话”的模式，这并不是偶然——它更像你在被否定时的一个稳定反应。</p>
+    <p class="para" style="color:var(--sub);font-size:13px">（注入内容以背景信息形式提供，若与本次材料冲突，以本次材料为准。现有报告结构保持不变。）</p>
+  </section>
+
+  <!-- D 报告追问 -->
+  <section class="screen" id="chat">
+    <h1 style="font-size:22px">报告追问</h1>
+    <p class="lead">隐线会结合它对你的了解来回答；你的认同或反对会校准它的画像。</p>
+    <div class="chat">
+      <div class="bubble me">我是不是又退让了？</div>
+      <div class="bubble ai">
+        结合你以往“被否定就沉默”的模式，这次你在会上没有回应，很可能又是同一个反应——把不争辩解释成成熟，但事后你自己也不太舒服。
+        <div class="cited"><span>这条参考了对你的了解 · 准不准？</span>
+          <span class="vote"><button class="up" onclick="vote(this,'up')">👍</button><button class="down" onclick="vote(this,'down')">👎</button></span>
+        </div>
+      </div>
+      <div class="composer"><input placeholder="输入你的追问…"><button>发送</button></div>
+    </div>
+  </section>
+
+  <!-- E 关系/情绪流动 -->
+  <section class="screen" id="flow">
+    <h1 style="font-size:22px">与「主管」的关系流动</h1>
+    <p class="lead">来自 3 份报告 · 只读，不修改你的画像。</p>
+
+    <div class="card flow" style="padding:20px 22px">
+      <div class="sec-title" style="margin-top:0">关系状态</div>
+      <div class="states">
+        <span class="state">试探<span class="when">6/02</span></span>
+        <span class="arrow">→</span>
+        <span class="state turn">紧张对抗<span class="when">6/12 · 转折</span></span>
+        <span class="arrow">→</span>
+        <span class="state">冷处理<span class="when">6/18</span></span>
+      </div>
+      <div class="row"><span class="k">你的情绪</span><span>平静 → 委屈 → 压抑</span></div>
+      <div class="row"><span class="k">对方姿态</span><span>强势 → 强势 → 回避</span></div>
+
+      <div class="turnbox">关键转折 · <b>6/12</b>「你这方案根本不行」——你当场没回应，关系由此转冷。</div>
+
+      <div class="sec-title">本次报告如何改变理解</div>
+      <p class="para" style="margin:4px 0">印证了“被否定就沉默”，并把它和这段关系绑定。</p>
+    </div>
+  </section>
+
+  <!-- F 空状态 -->
+  <section class="screen" id="empty">
+    <div class="empty">
+      <div class="ill">🪞</div>
+      <h2>隐线还在慢慢认识你</h2>
+      <p>再做 1～2 次分析，这里就会显示<br>它对你稳定模式的理解。</p>
+      <a class="btn" href="#" onclick="go('report');return false">去做一次分析</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>隐线 · 个人画像与记忆系统 — 交互原型（演示数据，非真实用户）。内部维度名、置信度、状态等一律不对用户展示。</footer>
+
+<!-- drawer -->
+<div class="scrim" id="scrim" onclick="closeItem()"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><span class="ttl" id="dttl">画像详情</span><button class="x" onclick="closeItem()">✕</button></div>
+  <div class="db" id="dbody"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const SCREENS=['profile','report','chat','flow','empty'];
+  function go(s){
+    SCREENS.forEach(id=>document.getElementById(id).classList.toggle('on',id===s));
+    document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+  const ITEMS={
+    win1:{t:'用主动放权换取对方的信任与让步',mode:'当你想掌控局面时 → 你会主动放权 / 让对方做主 → 结果对方更信任你，你拿到真正想要的',say:'“我放手是因为信任你”——其实是为了换取掌控',warn:false,
+      src:['6/05 团队协作分析','6/14 与合伙人的对话'],hist:['6/05 首次出现','6/14 再次印证，已纳入你的画像']},
+    win2:{t:'先示弱，再提出自己真正的诉求',mode:'当你要争取时 → 你先示弱 → 对方放松戒备后你再提诉求',say:'“我只是说说我的难处”——铺垫真正的要求',warn:false,
+      src:['6/14 与合伙人的对话'],hist:['6/14 首次出现，观察中']},
+    loss1:{t:'一被否定就不说话，事后才后悔',mode:'当你被否定时 → 你会沉默、不再争取 → 结果常是自己吃亏',say:'“不解释是成熟 / 懒得争”——多半是被否定后让自己好受些',warn:true,
+      src:['6/12 与主管的对话分析','6/18 和伴侣的争执分析','6/20 自我复盘'],hist:['6/12 首次出现','6/20 再次印证，已纳入你的画像']},
+    ratio1:{t:'把退让重新讲成“我比较成熟”',mode:'退让之后 → 你用“成熟/格局”重新叙述它 → 让自己好受，但模式没变',say:'这套说法多半来自“懂事=不麻烦别人”的成长习惯',warn:true,
+      src:['6/18 和伴侣的争执分析','6/20 自我复盘'],hist:['6/18 首次出现','6/20 再次印证']}
+  };
+  function openItem(k){
+    const d=ITEMS[k];if(!d)return;
+    document.getElementById('dttl').textContent=d.t;
+    document.getElementById('dbody').innerHTML=`
+      <div class="dlabel">隐线看到的模式</div><div class="dval">${d.mode}</div>
+      <div class="dlabel">你给自己的说法</div><div class="dval">${d.say}</div>
+      <div class="dlabel">来自这些报告</div><ul class="src">${d.src.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="dlabel">变化历史</div><ul class="hist">${d.hist.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="warnbox">⚠ 这是隐线根据历史材料的推断，不一定准。如果不对，请改它。</div>
+      <div class="actions">
+        <button onclick="act('已记下你的说法，后续报告会优先用它')">改成我的说法</button>
+        <button onclick="act('已隐藏，不再进入新报告')">先隐藏</button>
+        <button class="danger" onclick="act('已删除，永不再进入报告')">删除</button>
+      </div>`;
+    document.getElementById('scrim').classList.add('on');
+    document.getElementById('drawer').classList.add('on');
+  }
+  function closeItem(){document.getElementById('scrim').classList.remove('on');document.getElementById('drawer').classList.remove('on')}
+  function vote(btn,kind){
+    const wrap=btn.parentElement;wrap.querySelectorAll('button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+    act(kind==='up'?'已确认 · 这条画像被加强':'已记下 · 这条不再用于后续报告');
+  }
+  let tt;
+  function act(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000);if(document.getElementById('drawer').classList.contains('on'))setTimeout(closeItem,400)}
+</script>
+</body>
+</html>
